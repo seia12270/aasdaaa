@@ -1,0 +1,16 @@
+#!/usr/bin/bash
+set -euo pipefail
+
+if ! command -v powerprofilesctl >/dev/null 2>&1; then
+    echo "NEXUS: powerprofilesctl is not available."
+    exit 1
+fi
+
+profiles="$(powerprofilesctl list)"
+if ! grep -Eq '(^|[[:space:]])performance(:|[[:space:]]|$)' <<< "$profiles"; then
+    echo "NEXUS: Performance profile is not supported."
+    exit 1
+fi
+
+powerprofilesctl set performance
+echo "NEXUS GAME MODE: ON"

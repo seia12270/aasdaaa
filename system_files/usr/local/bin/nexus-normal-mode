@@ -1,0 +1,16 @@
+#!/usr/bin/bash
+set -euo pipefail
+
+if ! command -v powerprofilesctl >/dev/null 2>&1; then
+    echo "NEXUS: powerprofilesctl is not available."
+    exit 1
+fi
+
+profiles="$(powerprofilesctl list)"
+if ! grep -Eq '(^|[[:space:]])balanced(:|[[:space:]]|$)' <<< "$profiles"; then
+    echo "NEXUS: Balanced profile is not supported."
+    exit 1
+fi
+
+powerprofilesctl set balanced
+echo "NEXUS NORMAL MODE: ON"
